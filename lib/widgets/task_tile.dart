@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/models/task.dart';
 import 'package:todo_app/providers/task_provider.dart';
+import 'package:todo_app/routes/app_routes.dart';
+import 'package:todo_app/utils/format_date.dart';
 
 class TaskTile extends StatelessWidget {
   final Task task;
@@ -23,6 +25,8 @@ class TaskTile extends StatelessWidget {
         borderRadius: BorderRadius.circular(12),
       ),
       child: ListTile(
+        onTap: () =>
+            Navigator.pushNamed(context, AppRoutes.todoDetail(task.id)),
         leading: Checkbox(
           value: task.isDone,
           onChanged: (_) => context.read<TaskProvider>().toggleTask(task.id),
@@ -36,6 +40,9 @@ class TaskTile extends StatelessWidget {
           ),
           child: Text(task.title),
         ),
+        subtitle: task.dueDate == null
+            ? null
+            : Text('Due ${formatDate(task.dueDate!)}'),
         trailing: IconButton(
           icon: const Icon(Icons.delete_outline),
           onPressed: () => context.read<TaskProvider>().removeTask(task.id),

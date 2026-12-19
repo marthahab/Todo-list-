@@ -6,16 +6,36 @@ class TaskProvider extends ChangeNotifier {
 
   List<Task> get tasks => List.unmodifiable(_tasks);
 
-  void addTask(String title) {
+  Task? getById(String id) {
+    for (final task in _tasks) {
+      if (task.id == id) return task;
+    }
+    return null;
+  }
+
+  void addTask({required String title, String note = '', DateTime? dueDate}) {
     _tasks.add(
-      Task(id: DateTime.now().millisecondsSinceEpoch.toString(), title: title),
+      Task(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        title: title,
+        note: note,
+        dueDate: dueDate,
+      ),
     );
     notifyListeners();
   }
 
+  void updateTask(Task updated) {
+    final index = _tasks.indexWhere((t) => t.id == updated.id);
+    if (index == -1) return;
+    _tasks[index] = updated;
+    notifyListeners();
+  }
+
   void toggleTask(String id) {
-    final task = _tasks.firstWhere((t) => t.id == id);
-    task.isDone = !task.isDone;
+    final index = _tasks.indexWhere((t) => t.id == id);
+    if (index == -1) return;
+    _tasks[index] = _tasks[index].copyWith(isDone: !_tasks[index].isDone);
     notifyListeners();
   }
 

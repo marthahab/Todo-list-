@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:todo_app/providers/task_provider.dart';
-import 'package:todo_app/widgets/task_tile.dart';
 import 'package:todo_app/routes/app_routes.dart';
+import 'package:todo_app/widgets/task_tile.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -12,11 +12,25 @@ class HomeScreen extends StatelessWidget {
     final tasks = context.watch<TaskProvider>().tasks;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('My Tasks')),
+      appBar: AppBar(title: const Text('My Todos')),
       body: AnimatedSwitcher(
         duration: const Duration(milliseconds: 300),
         child: tasks.isEmpty
-            ? const Center(key: ValueKey('empty'), child: Text('No tasks yet'))
+            ? Center(
+                key: const ValueKey('empty'),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('No todos yet'),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                      onPressed: () =>
+                          Navigator.pushNamed(context, AppRoutes.newTodo),
+                      child: const Text('Add your first todo'),
+                    ),
+                  ],
+                ),
+              )
             : ListView.builder(
                 key: const ValueKey('list'),
                 itemCount: tasks.length,
@@ -27,7 +41,7 @@ class HomeScreen extends StatelessWidget {
               ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => Navigator.pushNamed(context, AppRoutes.addTask),
+        onPressed: () => Navigator.pushNamed(context, AppRoutes.newTodo),
         child: const Icon(Icons.add),
       ),
     );

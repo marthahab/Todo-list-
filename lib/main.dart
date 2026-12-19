@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
       title: 'To-Do List',
       theme: AppTheme.lightTheme,
       initialRoute: AppRoutes.home,
-      routes: AppRoutes.routes,
+      onGenerateRoute: AppRoutes.onGenerateRoute,
     );
   }
 }

@@ -1,39 +1,36 @@
 # To-Do List App
 
-A two-screen to-do list app built with Flutter and Dart for a course assignment on theme setting, routing, animation, state management, and navigation.
+A two-screen to-do list app built with Flutter and Dart. It has a list screen and a detail screen, with path-based routes, shared state, and small animations.
 
-## Features
+## Screens
 
-- Home screen with the task list, and an Add Task screen
-- Add, tick off, and delete tasks
-- Animated task tiles and a fade between the empty message and the list
-
-
+| Screen | Route | What it does |
+| --- | --- | --- |
+| Todo List | `/` | Shows all todos with title, checkbox, and due date (if set). Done todos are struck through. Tap a todo to open it, use the delete icon to remove it, and use `+` to add one. An empty list shows a message and an "Add your first todo" button. |
+| Todo Detail | `/todo/:id` and `/todo/new` | Edit or create a todo: title (required), note (optional), due date (optional, `showDatePicker`). Save is disabled while the title is empty. Existing todos have a Delete button. An id that does not exist shows "Todo not found". |
 
 
 ## Run it
 
 ```
 flutter pub get
-flutter run -d chrome
-```
+flutter run -d chrome 
 
-Tasks are kept in memory only, so they reset when the app closes.
+```Flutter opens the app in Chrome on a random local port. To see the "Todo not found" page, add /#/todo/999 to the address Chrome shows, for example http://localhost:<port>/#/todo/999.
+
+Todos are kept in memory only, so they reset when the app closes.
 
 ## AI usage
 
 **Tool used:** Claude (Anthropic), in a chat conversation.
 
 **What AI was used for:**
-- Explaining Flutter and Dart concepts: `StatelessWidget` vs `StatefulWidget`, `Scaffold`, `super.key`, `Provider` with `watch` and `read`, named routes, and implicit animations.
+- Explaining Flutter and Dart concepts: `StatelessWidget` vs `StatefulWidget`, `Scaffold`, `super.key`, `Provider` with `watch` and `read`, named routes and `onGenerateRoute`, and implicit animations.
 - Suggesting the folder structure and an order of work, one step at a time.
-- Writing the first version of the code for the theme, `Task` model, `TaskProvider`, both screens, `TaskTile`, and the routes file.
-- Helping me read error messages and fix problems such as a wrong import, a missing `return` statement and brackets, and a missing floating action button.
+- Writing the first version of the app's code, and updating it when the spec became more detailed.
 - Drafting this README.
 
-**What I did myself:** set up Flutter and the project, created the folders and files, entered and connected the code in each step, ran and tested the app after every step, fixed the errors that came up, and checked the final behaviour against the assignment requirements.
-
-Justification:  I used it as a tutor to learn how each part works and I chose to build the app one step at a time so I could understand each piece. The AI-written code was not accepted blindly. I ran it, tested it, and corrected mistakes. I can explain how each part of the app works.
+**Justification: I used it as a tutor to learn how each part works and to speed up typing, and I built the app one step at a time so I could understand each piece. The AI-written code was not accepted blindly. I ran it, tested it, and corrected mistakes.  
 
 ## Author
 
